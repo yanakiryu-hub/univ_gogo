@@ -689,3 +689,67 @@ svg.trend-chart .crosshair { stroke: #b7b9c6; stroke-width: 1; stroke-dasharray:
   .carousel-track { padding: 6px 8% 18px; }
   .carousel-slide { flex-basis: 84%; }
 }
+
+/* ---------- 최근 3개년 추합(충원합격) ---------- */
+.interview-card { --accent: #4a3aa7; --accent-bg: #ece9fa; }
+.interview-card.rate-blue    { --accent: #2158c9; --accent-bg: #e7effd; }
+.interview-card.rate-magenta { --accent: #b32e6b; --accent-bg: #fce7f0; }
+.interview-card.rate-orange  { --accent: #c15a15; --accent-bg: #fdeee1; }
+.interview-card.rate-red     { --accent: #b23434; --accent-bg: #fbe6e6; }
+
+.waitlist-box {
+  border: 1px solid #eceef2;
+  border-radius: 12px;
+  padding: 10px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.waitlist-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+}
+.waitlist-title { font-size: 12px; font-weight: 700; color: #1a1a2e; }
+.waitlist-hint { font-size: 10.5px; color: #a0a3b3; }
+
+.waitlist-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 6px;
+  align-items: stretch;
+}
+.wl-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 9px;
+  background: #f7f7fa;
+  color: #7a7f96;
+  text-align: center;
+}
+.wl-year { font-size: 10.5px; font-weight: 600; letter-spacing: 0.2px; }
+.wl-rate { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; color: #5a5f7a; line-height: 1.2; }
+.wl-rate small { font-size: 10.5px; font-weight: 600; margin-left: 1px; }
+.wl-count { font-size: 10.5px; font-weight: 600; }
+.wl-cap { font-size: 10px; color: #a8abbb; }
+.wl-none { font-size: 11px; color: #b6b9c8; padding: 6px 0; }
+
+/* 가장 최근 해는 카드의 경쟁률 색과 같은 강조색으로 크고 진하게 */
+.wl-latest {
+  background: var(--accent-bg);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  padding: 10px 6px;
+}
+.wl-latest .wl-year { font-size: 11px; font-weight: 800; }
+.wl-latest .wl-rate { font-size: 26px; font-weight: 800; color: var(--accent); }
+.wl-latest .wl-rate small { font-size: 13px; }
+.wl-latest .wl-count { font-size: 12px; font-weight: 800; }
+.wl-latest .wl-cap { font-size: 10.5px; color: var(--accent); opacity: 0.7; }
+.wl-latest .wl-none { color: var(--accent); opacity: 0.5; }

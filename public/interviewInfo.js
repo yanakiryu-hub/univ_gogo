@@ -3,12 +3,20 @@
  * 공지를 직접 확인해서 입력하는 고정 참고자료다 (2026-09-12 기준 사용자 제공).
  * 값이 없는 항목은 null로 두면 카드에 "미정" 으로 표시되고, 대학이 명시적으로 해당 단계가
  * 없다고 안내한 경우는 문자열 "없음"을 그대로 넣어 구분한다.
+ *
+ * waitlist: 최근 3개년(2024~2026학년도) 추합(충원합격) 현황. count=충원 인원, capacity=모집인원,
+ * rate=추합율(%)=충원÷모집. 확인되지 않은 값은 null(카드에 "미확인"/"자료 없음"으로 표시).
  */
 const INTERVIEW_INFO = [
   {
     university: "숙명여자대학교",
     department: "일본학과",
     admissionType: "숙명인재(면접형)",
+    waitlist: [
+      { year: 2024, capacity: 16, count: 16, rate: 100 },
+      { year: 2025, capacity: 16, count: 9, rate: 56 },
+      { year: 2026, capacity: 16, count: 20, rate: 125 },
+    ],
     finalCapacity: 16, // 접수 마감 시점 모집인원
     finalApplicants: 177, // 최종 지원인원
     finalRatio: 11.06, // 최종 경쟁률(:1)
@@ -30,6 +38,11 @@ const INTERVIEW_INFO = [
     university: "한국외국어대학교",
     department: "태국학과",
     admissionType: "면접형",
+    waitlist: [
+      { year: 2024, capacity: 4, count: 0, rate: 0 },
+      { year: 2025, capacity: 3, count: 1, rate: 33 },
+      { year: 2026, capacity: 4, count: 2, rate: 50 },
+    ],
     finalCapacity: 5, // 접수 마감 시점 모집인원
     finalApplicants: 37, // 최종 지원인원
     finalRatio: 7.4, // 최종 경쟁률(:1)
@@ -51,6 +64,11 @@ const INTERVIEW_INFO = [
     university: "숭실대학교",
     department: "일어일문",
     admissionType: "SSU미래인재(면접형)",
+    waitlist: [
+      { year: 2024, capacity: null, count: null, rate: 50 },
+      { year: 2025, capacity: null, count: null, rate: 89 },
+      { year: 2026, capacity: 9, count: 6, rate: 67 },
+    ],
     finalCapacity: 10, // 접수 마감 시점 모집인원
     finalApplicants: 295, // 최종 지원인원
     finalRatio: 29.5, // 최종 경쟁률(:1)
@@ -72,6 +90,11 @@ const INTERVIEW_INFO = [
     university: "건국대학교(서울)",
     department: "일어교육과",
     admissionType: "KU자기추천",
+    waitlist: [
+      { year: 2024, capacity: 16, count: 7, rate: 44 },
+      { year: 2025, capacity: 16, count: 8, rate: 50 },
+      { year: 2026, capacity: 16, count: 5, rate: 31 },
+    ],
     finalCapacity: 19, // 접수 마감 시점 모집인원
     finalApplicants: 175, // 최종 지원인원
     finalRatio: 9.21, // 최종 경쟁률(:1)
@@ -93,6 +116,11 @@ const INTERVIEW_INFO = [
     university: "국민대학교",
     department: "동아시아국제학부",
     admissionType: "국민프런티어",
+    waitlist: [
+      { year: 2024, capacity: null, count: null, rate: null },
+      { year: 2025, capacity: null, count: null, rate: null },
+      { year: 2026, capacity: 25, count: 24, rate: 96 },
+    ],
     finalCapacity: 25, // 접수 마감 시점 모집인원
     finalApplicants: 297, // 최종 지원인원
     finalRatio: 11.88, // 최종 경쟁률(:1)
@@ -114,6 +142,11 @@ const INTERVIEW_INFO = [
     university: "한국외국어대학교",
     department: "이란학과",
     admissionType: "서류형",
+    waitlist: [
+      { year: 2024, capacity: 6, count: 2, rate: 33 },
+      { year: 2025, capacity: 4, count: 1, rate: 25 },
+      { year: 2026, capacity: 5, count: 2, rate: 40 },
+    ],
     finalCapacity: 5, // 접수 마감 시점 모집인원
     finalApplicants: 46, // 최종 지원인원
     finalRatio: 9.2, // 최종 경쟁률(:1)
@@ -138,6 +171,7 @@ function getInterviewInfo(university, department) {
   return (
     INTERVIEW_INFO.find((e) => e.university === uni && department.includes(e.department)) || {
       multiplier: null,
+      waitlist: [],
       finalCapacity: null,
       finalApplicants: null,
       finalRatio: null,

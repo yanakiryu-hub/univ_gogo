@@ -45,6 +45,44 @@ function stage1Ratio(info) {
   return info.finalApplicants / (info.finalCapacity * info.multiplier);
 }
 
+/**
+ * 최근 3개년 추합(충원합격) 박스. 왼쪽이 오래된 해, 오른쪽이 최신 해이고
+ * 최신 해(마지막 칸)만 크게·진하게 강조해 가장 최근 흐름이 먼저 눈에 들어오게 한다.
+ */
+function buildWaitlistHtml(info) {
+  const list = info.waitlist || [];
+  if (list.length === 0) return "";
+
+  const cols = list
+    .map((w, i) => {
+      const latest = i === list.length - 1;
+      const rate = w.rate ?? (w.count != null && w.capacity ? Math.round((w.count / w.capacity) * 100) : null);
+      const yearLabel = `${String(w.year).slice(2)}학년도`;
+
+      if (rate === null && w.count == null) {
+        return `<div class="wl-col${latest ? " wl-latest" : ""}"><span class="wl-year">${yearLabel}</span><span class="wl-none">자료 없음</span></div>`;
+      }
+
+      const countLine = w.count != null ? `충원 ${w.count}명` : "충원 인원 미확인";
+      const capLine = w.capacity != null ? `모집 ${w.capacity}명` : "";
+      return `
+        <div class="wl-col${latest ? " wl-latest" : ""}">
+          <span class="wl-year">${yearLabel}</span>
+          <span class="wl-rate">${rate}<small>%</small></span>
+          <span class="wl-count">${countLine}</span>
+          ${capLine ? `<span class="wl-cap">${capLine}</span>` : ""}
+        </div>`;
+    })
+    .join("");
+
+  return `
+    <div class="waitlist-box">
+      <div class="waitlist-head"><span class="waitlist-title">최근 3개년 추합</span><span class="waitlist-hint">추합율 = 충원 ÷ 모집</span></div>
+      <div class="waitlist-cols">${cols}</div>
+    </div>
+  `;
+}
+
 function buildCardHtml(info) {
   return `
     <div class="interview-card ${ratioClass(info.finalRatio)}">
@@ -96,6 +134,8 @@ function buildCardHtml(info) {
           <span class="proc-value">${fmtSchedule(info.additionalAnnounce)}</span>
         </div>
       </div>
+
+      ${buildWaitlistHtml(info)}
 
       ${info.note ? `<div class="interview-note">${info.note}</div>` : ""}
       ${

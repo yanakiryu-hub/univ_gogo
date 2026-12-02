@@ -24,6 +24,7 @@ vercel.json         # public/ 을 dist/ 로 복사해 배포
    - `step1Announce` 1차 합격자 발표, `interviewDate` 면접평가일, `step2Payment` 전형료 납부,
      `examRoomNotice` 시험장 안내, `finalAnnounce` 합격자 발표, `additionalAnnounce` 추가 합격자 발표
    - `docScore` / `interviewScore` 서류·면접 배점, `homepageUrl` / `locationUrl` 링크
+   - `waitlist` 최근 3개년 추합(충원) 인원·추합율 — 근거는 `docs/waitlist-3yr.md`
    - `step1SortKey`는 카드 정렬용(월일 숫자, 1차 발표가 없는 서류형은 `Infinity`)
 2. `git push` 하면 Vercel이 자동으로 다시 배포한다.
 
